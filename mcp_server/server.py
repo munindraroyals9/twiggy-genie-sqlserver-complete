@@ -8,7 +8,12 @@ import httpx
 from mcp.server.fastmcp import FastMCP, Context
 
 API = os.getenv("API_BASE_URL", "http://127.0.0.1:8000")
-mcp = FastMCP("Twiggy Genie", stateless_http=True)
+mcp = FastMCP(
+    "Twiggy Genie",
+    stateless_http=True,
+    host="0.0.0.0",
+    port=int(os.getenv("PORT", "8000"))
+)
 
 def auth_headers(ctx: Context):
     request = ctx.request_context.request
