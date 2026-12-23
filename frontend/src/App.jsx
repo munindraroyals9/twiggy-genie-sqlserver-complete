@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-const API = "http://127.0.0.1:8000";
+const API = "https://twiggy-genie-sqlserver-complete.onrender.com";
 export default function App() {
   const [token, setToken] = useState(localStorage.getItem("twiggy_token") || "");
   const [city, setCity] = useState("Bengaluru");
