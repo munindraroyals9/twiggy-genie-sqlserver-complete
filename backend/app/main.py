@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .config import settings
 from .database import Base, engine
-from .routers import auth, catalog, orders
+from .routers import auth, catalog, orders, chat
 
 app = FastAPI(title=settings.app_name, version="1.0.0",
               description="Twiggy Genie commerce API for MCP-powered food ordering")
@@ -13,6 +13,7 @@ app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True
 app.include_router(auth.router)
 app.include_router(catalog.router)
 app.include_router(orders.router)
+app.include_router(chat.router)
 
 @app.on_event("startup")
 def startup():
