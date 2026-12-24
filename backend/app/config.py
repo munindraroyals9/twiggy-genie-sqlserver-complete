@@ -15,8 +15,8 @@ class Settings(BaseSettings):
     delivery_speed_kmph: float = 25.0
     max_auto_order_rupees: float = 2000.0
     confirmation_ttl_minutes: int = 10
-    openai_api_key: str | None = None
-    openai_model: str = "gpt-4o-mini"
+    gemini_api_key: str | None = None
+    gemini_model: str = "gemini-3.5-flash-lite"
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
