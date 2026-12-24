@@ -1,5 +1,6 @@
 
 from typing import Literal
+import logging
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials
@@ -9,6 +10,8 @@ from openai import AsyncOpenAI, APIError
 from ..config import settings
 from ..security import bearer, get_current_user
 
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api", tags=["AI Chat"])
 
@@ -112,11 +115,13 @@ async def chat(
             )
         }
 
-    except APIError as exc:
+    except APIError:
+        logger.exception("OpenAI API or MCP connection failed")
+
         raise HTTPException(
             status_code=502,
             detail="AI service or MCP connection failed. Please try again."
-        ) from exc
+        )
 
     finally:
         await client.close()
